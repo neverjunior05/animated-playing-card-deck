@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #0b1220;
+  color: #e6e9ef;
+  overflow: hidden;
+}
+
+/* Casino felt background */
+.felt {
+  background:
+    radial-gradient(ellipse at 50% 40%, #1f6b4a 0%, #155038 40%, #0c3626 80%, #072318 100%),
+    #0c3626;
+  position: relative;
+}
+.felt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 1px;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+}
+.felt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,0.45) 100%);
+  pointer-events: none;
+}
+
+/* Card face styles */
+.card-shell {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.card-front {
+  transform: rotateY(180deg);
+}
+
+/* Suit colors */
+.suit-red { color: #c8242c; }
+.suit-black { color: #1a1a1a; }
+
+/* Decorative button */
+.btn-felt {
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #eaf5ee;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  transition: all 160ms ease;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.06) inset,
+    0 8px 20px -10px rgba(0,0,0,0.6);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-felt:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+  transform: translateY(-1px);
+  border-color: rgba(255,255,255,0.25);
+}
+.btn-felt:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn-felt:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn-felt.primary {
+  background: linear-gradient(180deg, #d4a44a, #9a7426);
+  border-color: #e7c06a;
+  color: #1a1208;
+}
+.btn-felt.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #e0b660, #a98231);
+}
+.btn-felt.btn-sm {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+@media (max-width: 640px) {
+  .btn-felt.btn-sm {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
